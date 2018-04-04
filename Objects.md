@@ -2,11 +2,11 @@ RAMEN uses a "unified object system" for its dynamic objects.  When we refer to 
 
 What this basically means is that every object uses the same data structure and is intrinsically polymorphic.  This makes it somewhat similar to interpreted, dynamic languages like Lua, but RAMEN's objects do not have dynamic properties.  Instead we simply add properties to a kind of global class, allowing object access to be fast.
 
-The regular word for declaring new object properties is simply `field`.  There is also a shorthand for `cell field`, `var`.  These properties are "indirectly addressed".  Instead of accessing properties of an object on the stack, they use a pointer called `me`.  This setup is more convenient in a scripting situation and relieves you of a lot of stack juggling.  
+The regular word for declaring new object properties is simply `field ( size -- <name> )`.  There is also a shorthand for `cell field` called `var`.  These properties are "indirectly addressed".  Instead of accessing properties of an object on the stack, they use a pointer called `me`.  This setup is more convenient in a scripting situation and relieves you of a lot of stack juggling.  
 
-(You can also declare "external properties", which are declared with `xfield` and `xvar`.)
+You can also declare "external properties", with `xfield` and `xvar`.  These use T as the base address.
 
-You can change the value of `me` with `as`.  You can also save and restore it with `{` and `}`.
+You can change the value of `me` with `as ( obj -- )`.  You can also save and restore it with `{` and `}`.
 
 The next field offset is kept in a variable called `used`.
 
