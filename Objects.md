@@ -21,6 +21,15 @@ The next field offset is kept in a variable called `used`.
 
 ## Common fields
 
+| Fields  |  Type  |  Description  |
+|---|---|---|
+| `en`  |  flag  |  Marks the object as active.  If off, the object should be considered "free".  |
+| `ola`  |  adr |  Object List address.  Internal. |
+| `x y`  |  fixed |  Object position vector |
+| `vx vy` | fixed | Object velocity vector |
+| `hidden` | flag | Marks object as hidden |
+| `drw beha` | code adr | Define drawing code and game logic. |
+
 ## Static declaration and allocation
 
 ## Dynamic declaration and allocation
