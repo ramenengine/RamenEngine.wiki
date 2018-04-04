@@ -11,7 +11,22 @@ The regular word for declaring new object properties is simply `field ( size -- 
 
 You can also declare "external properties", with `xfield` and `xvar`.  These use T as the base address.
 
+Should you need to access indirect properties and other `me`-dependent words in relation to T, there is `-> ( obj -- <word> )`.  
+
 You can change the value of `me` with `as ( obj -- )`.  You can also save and restore it with `{` and `}`.
 
 The next field offset is kept in a variable called `used`.
 
+
+
+## Common fields
+
+## Static declaration and allocation
+
+## Dynamic declaration and allocation
+
+## Itteration
+
+## Defining behavior and graphics
+
+## Roles
