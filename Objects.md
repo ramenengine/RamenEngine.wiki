@@ -1,14 +1,15 @@
-RAMEN distinguishes regular data structures from something we call "objects".  It could be helpful to refer to them as dynamic objects when needed to avoid confusion.
+RAMEN distinguishes regular data structures from something we call "objects".  It could be helpful to refer to them as RAMEN objects when needed to avoid confusion.
 
 All objects' structures are a union of several datatypes, housed within slots of a predetermined size.
 
-The following are kinds of objects:
+The following are all good uses for RAMEN objects:
 
 - Game objects (a.k.a. entities, actors, displayobjects ...)
 - Particles 
 - GUI objects
 - Roundrobin tasks
 - Tree nodes
+- Sound channels
 
 One advantage to using a union is that all objects are intrinsically polymorphic, making your traditional class hierarchy unnecessary.  Just instantiate an object, set its properties appropriately and you're off.  Objects can more freely transform into each other and performance is very good.  The tradeoff is memory use, but 4GB is standard for computers and game consoles now.
 
