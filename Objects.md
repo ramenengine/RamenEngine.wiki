@@ -1,11 +1,16 @@
-RAMEN uses a "unified object system" for its dynamic objects.  When we refer to an object in the context of a game object or GUI object, this is the kind of object we are referring to.  Several kinds of objects fall into this family.
+RAMEN distinguishes regular data structures from something we call "objects".  It could be helpful to refer to them as dynamic objects when needed to avoid confusion.
 
-- Game objects
+All objects' structures are a union of several datatypes, housed within slots of a predetermined size.
+
+The following are kinds of objects:
+
+- Game objects (a.k.a. entities, actors, displayobjects ...)
 - Particles 
 - GUI objects
-- Disembodied tasks
+- Roundrobin tasks
+- Tree nodes
 
-Every object uses the same data structure making them intrinsically polymorphic and very flexible in terms of what is thought of conventionally as "inheritance".  This makes it somewhat similar to interpreted, dynamic languages like Lua, but RAMEN's objects do not have dynamic properties.  Instead we simply add properties to a kind of global class, allowing object access to be fast.
+One advantage to using a union is that all objects are intrinsically polymorphic, making your traditional class hierarchy unnecessary.  Just instantiate an object, set its properties appropriately and you're off.  Objects can more freely transform into each other and performance is very good.  The tradeoff is memory use, but 4GB is standard for computers and game consoles now.
 
 The regular word for declaring new object properties is simply `field ( size -- <name> )`.  There is also a shorthand for `cell field` called `var`.  These properties are "indirectly addressed".  Instead of accessing properties of an object on the stack, they use a pointer called `me`.  This setup is more convenient in a scripting situation and relieves you of a lot of stack juggling.  
 
