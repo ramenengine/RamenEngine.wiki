@@ -11,7 +11,7 @@ The following are all good uses for RAMEN objects:
 - Tree nodes
 - Sound channels
 
-One advantage to using a union is that all objects are intrinsically polymorphic, making your traditional class hierarchy unnecessary.  Just instantiate an object, set its properties appropriately and you're off.  Objects can more freely transform into each other and performance is very good.  The tradeoff is memory use, but 4GB is standard for computers and game consoles now.
+One advantage to using a union is that all objects are intrinsically polymorphic, making your traditional class hierarchy unnecessary.  Just instantiate an object, set its properties appropriately and you're off.  Objects can more freely transform into each other and performance is very good.  The tradeoff is memory use, but 4GB is standard for computers and game consoles now.  RAMEN objects are never going to be your memory bottleneck.
 
 The regular word for declaring new object properties is simply `field ( size -- <name> )`.  There is also a shorthand for `cell field` called `var`.  These properties are "indirectly addressed".  Instead of accessing properties of an object on the stack, they use a pointer called `me`.  This setup is more convenient in a scripting situation and relieves you of a lot of stack juggling.  
 
